@@ -1,0 +1,25 @@
+{
+  "name": "spectrum-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Desktop application for creating YouTube music visualizer videos",
+  "author": {
+    "name": "RYL",
+    "email": "dev@ryl.dev"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @spectrum/desktop dev",
+    "build": "pnpm --filter @spectrum/desktop build",
+    "build:linux": "pnpm --filter @spectrum/desktop build:linux",
+    "build:mac": "pnpm --filter @spectrum/desktop build:mac",
+    "build:win": "pnpm --filter @spectrum/desktop build:win",
+    "lint": "pnpm -r lint",
+    "format": "prettier --write \"**/*.{ts,tsx,json,css}\"",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "clean": "pnpm -r clean"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

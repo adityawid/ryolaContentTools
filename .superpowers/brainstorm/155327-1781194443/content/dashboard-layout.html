@@ -1,0 +1,238 @@
+<h2>Dashboard Layout &mdash; Tab Baru Sejajar Spectrum</h2>
+<p class="subtitle">Pilih channel di sidebar kiri, lihat overview &amp; detail di kanan</p>
+
+<div class="mockup">
+  <div class="mockup-header">Spectrum Studio — Header + TabBar</div>
+  <div class="mockup-body" style="background: #0f0f0f; padding: 0;">
+    
+    <!-- TabBar -->
+    <div style="display: flex; gap: 0; border-bottom: 1px solid #252525; padding: 0 16px;">
+      <div style="padding: 10px 20px; color: #71717a; font-size: 13px;">Spectrum</div>
+      <div style="padding: 10px 20px; color: #71717a; font-size: 13px;">Mix Audio</div>
+      <div style="padding: 10px 20px; color: #6366f1; border-bottom: 2px solid #6366f1; font-size: 13px; font-weight: 600;">Dashboard</div>
+    </div>
+
+    <!-- Main content: Sidebar + Dashboard View -->
+    <div style="display: flex; min-height: 420px;">
+      
+      <!-- LEFT SIDEBAR (w-72) -->
+      <div style="width: 260px; border-right: 1px solid #252525; padding: 16px; display: flex; flex-direction: column; gap: 14px; background: #0f0f0f;">
+        
+        <!-- Auth Section -->
+        <div style="background: #1a1a1a; border-radius: 8px; padding: 12px;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div style="width: 28px; height: 28px; border-radius: 50%; background: #6366f1; display: flex; align-items: center; justify-content: center; font-size: 14px;">G</div>
+            <div>
+              <div style="color: #e4e4e7; font-size: 12px; font-weight: 600;">ryola@gmail.com</div>
+              <div style="color: #22c55e; font-size: 10px;">Connected</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Time Range -->
+        <div>
+          <div style="color: #a1a1aa; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;">Jangka Waktu</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 4px;">
+            <span style="background: #1a1a1a; color: #a1a1aa; padding: 4px 8px; border-radius: 4px; font-size: 11px;">7H</span>
+            <span style="background: #6366f1; color: white; padding: 4px 8px; border-radius: 4px; font-size: 11px;">28H</span>
+            <span style="background: #1a1a1a; color: #a1a1aa; padding: 4px 8px; border-radius: 4px; font-size: 11px;">90H</span>
+            <span style="background: #1a1a1a; color: #a1a1aa; padding: 4px 8px; border-radius: 4px; font-size: 11px;">365H</span>
+          </div>
+        </div>
+
+        <!-- Channel List -->
+        <div style="flex: 1;">
+          <div style="color: #a1a1aa; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;">Channel Saya (3)</div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <div style="background: #252525; border-radius: 6px; padding: 10px; display: flex; align-items: center; gap: 8px; border-left: 3px solid #6366f1;">
+              <div style="width: 32px; height: 32px; border-radius: 50%; background: #6366f1; flex-shrink: 0;"></div>
+              <div style="min-width: 0;">
+                <div style="color: white; font-size: 12px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">RYL Music</div>
+                <div style="color: #71717a; font-size: 10px;">12.5K subs</div>
+              </div>
+            </div>
+            <div style="background: #1a1a1a; border-radius: 6px; padding: 10px; display: flex; align-items: center; gap: 8px;">
+              <div style="width: 32px; height: 32px; border-radius: 50%; background: #8b5cf6; flex-shrink: 0;"></div>
+              <div style="min-width: 0;">
+                <div style="color: #d4d4d8; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">RYL Gaming</div>
+                <div style="color: #71717a; font-size: 10px;">5.2K subs</div>
+              </div>
+            </div>
+            <div style="background: #1a1a1a; border-radius: 6px; padding: 10px; display: flex; align-items: center; gap: 8px;">
+              <div style="width: 32px; height: 32px; border-radius: 50%; background: #ec4899; flex-shrink: 0;"></div>
+              <div style="min-width: 0;">
+                <div style="color: #d4d4d8; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">RYL Vlog</div>
+                <div style="color: #71717a; font-size: 10px;">2.1K subs</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add Channel -->
+        <button class="mock-button" style="width: 100%;">+ Tambah Channel</button>
+      </div>
+
+      <!-- RIGHT: Dashboard View -->
+      <div style="flex: 1; padding: 20px; overflow-y: auto; background: #0f0f0f;">
+        
+        <!-- Overview Cards Row -->
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px;">
+          <div style="background: #1a1a1a; border-radius: 8px; padding: 14px;">
+            <div style="color: #71717a; font-size: 10px; text-transform: uppercase; letter-spacing: 1px;">Total Views</div>
+            <div style="color: white; font-size: 22px; font-weight: 700; margin: 4px 0;">1.2M</div>
+            <div style="color: #22c55e; font-size: 11px;">&#8593; 12% vs 28H lalu</div>
+          </div>
+          <div style="background: #1a1a1a; border-radius: 8px; padding: 14px;">
+            <div style="color: #71717a; font-size: 10px; text-transform: uppercase; letter-spacing: 1px;">Watch Time (jam)</div>
+            <div style="color: white; font-size: 22px; font-weight: 700; margin: 4px 0;">48.5K</div>
+            <div style="color: #22c55e; font-size: 11px;">&#8593; 8% vs 28H lalu</div>
+          </div>
+          <div style="background: #1a1a1a; border-radius: 8px; padding: 14px;">
+            <div style="color: #71717a; font-size: 10px; text-transform: uppercase; letter-spacing: 1px;">Subscribers</div>
+            <div style="color: white; font-size: 22px; font-weight: 700; margin: 4px 0;">19.8K</div>
+            <div style="color: #22c55e; font-size: 11px;">&#8593; 320 baru</div>
+          </div>
+          <div style="background: #1a1a1a; border-radius: 8px; padding: 14px;">
+            <div style="color: #71717a; font-size: 10px; text-transform: uppercase; letter-spacing: 1px;">Est. Revenue</div>
+            <div style="color: white; font-size: 22px; font-weight: 700; margin: 4px 0;">$2,450</div>
+            <div style="color: #ef4444; font-size: 11px;">&#8595; 3% vs 28H lalu</div>
+          </div>
+        </div>
+
+        <!-- Channel Comparison Table -->
+        <div style="background: #1a1a1a; border-radius: 8px; overflow: hidden; margin-bottom: 20px;">
+          <div style="padding: 12px 16px; border-bottom: 1px solid #252525; font-size: 13px; font-weight: 600; color: #e4e4e7;">Perbandingan Channel (28 Hari Terakhir)</div>
+          <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+              <thead>
+                <tr style="border-bottom: 1px solid #252525; color: #71717a; text-align: left;">
+                  <th style="padding: 10px 16px;">Channel</th>
+                  <th style="padding: 10px 16px;">Views</th>
+                  <th style="padding: 10px 16px;">Watch Time</th>
+                  <th style="padding: 10px 16px;">Subs</th>
+                  <th style="padding: 10px 16px;">Revenue</th>
+                  <th style="padding: 10px 16px;">Impressions</th>
+                  <th style="padding: 10px 16px;">CTR</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid #252525; cursor: pointer;">
+                  <td style="padding: 10px 16px; color: white; display: flex; align-items: center; gap: 8px;">
+                    <div style="width: 20px; height: 20px; border-radius: 50%; background: #6366f1;"></div>
+                    RYL Music
+                  </td>
+                  <td style="padding: 10px 16px; color: #d4d4d8;">820K</td>
+                  <td style="padding: 10px 16px; color: #d4d4d8;">35.2K</td>
+                  <td style="padding: 10px 16px; color: #22c55e;">+240</td>
+                  <td style="padding: 10px 16px; color: #d4d4d8;">$1,820</td>
+                  <td style="padding: 10px 16px; color: #d4d4d8;">4.2M</td>
+                  <td style="padding: 10px 16px; color: #d4d4d8;">6.8%</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #252525; cursor: pointer;">
+                  <td style="padding: 10px 16px; color: white; display: flex; align-items: center; gap: 8px;">
+                    <div style="width: 20px; height: 20px; border-radius: 50%; background: #8b5cf6;"></div>
+                    RYL Gaming
+                  </td>
+                  <td style="padding: 10px 16px; color: #d4d4d8;">310K</td>
+                  <td style="padding: 10px 16px; color: #d4d4d8;">11.8K</td>
+                  <td style="padding: 10px 16px; color: #22c55e;">+85</td>
+                  <td style="padding: 10px 16px; color: #d4d4d8;">$520</td>
+                  <td style="padding: 10px 16px; color: #d4d4d8;">1.8M</td>
+                  <td style="padding: 10px 16px; color: #d4d4d8;">5.2%</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #252525; cursor: pointer;">
+                  <td style="padding: 10px 16px; color: white; display: flex; align-items: center; gap: 8px;">
+                    <div style="width: 20px; height: 20px; border-radius: 50%; background: #ec4899;"></div>
+                    RYL Vlog
+                  </td>
+                  <td style="padding: 10px 16px; color: #d4d4d8;">70K</td>
+                  <td style="padding: 10px 16px; color: #d4d4d8;">1.5K</td>
+                  <td style="padding: 10px 16px; color: #22c55e;">+12</td>
+                  <td style="padding: 10px 16px; color: #d4d4d8;">$110</td>
+                  <td style="padding: 10px 16px; color: #d4d4d8;">450K</td>
+                  <td style="padding: 10px 16px; color: #d4d4d8;">4.1%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Chart Area -->
+        <div style="background: #1a1a1a; border-radius: 8px; padding: 16px; min-height: 200px; display: flex; align-items: center; justify-content: center; color: #52525b; font-size: 13px;">
+          Chart: Views &amp; Watch Time (28 hari terakhir) — click channel untuk detail
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top: 24px;">
+  <h3>Drill-Down: Detail Per Channel</h3>
+  <p class="subtitle">Ketika user klik satu channel, sisi kanan menampilkan detail channel itu saja</p>
+</div>
+
+<div class="mockup">
+  <div class="mockup-header">Detail: RYL Music</div>
+  <div class="mockup-body" style="background: #0f0f0f; padding: 20px;">
+    
+    <!-- Back button + channel name -->
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
+      <span style="color: #6366f1; font-size: 12px; cursor: pointer;">&larr; Semua Channel</span>
+      <div style="width: 24px; height: 24px; border-radius: 50%; background: #6366f1;"></div>
+      <span style="color: white; font-weight: 600;">RYL Music</span>
+    </div>
+
+    <!-- Per-channel metric cards -->
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px;">
+      <div style="background: #252525; border-radius: 8px; padding: 14px;">
+        <div style="color: #71717a; font-size: 10px; text-transform: uppercase;">Views</div>
+        <div style="color: white; font-size: 22px; font-weight: 700;">820K</div>
+        <div style="color: #22c55e; font-size: 11px;">&#8593; 12%</div>
+      </div>
+      <div style="background: #252525; border-radius: 8px; padding: 14px;">
+        <div style="color: #71717a; font-size: 10px; text-transform: uppercase;">Watch Time</div>
+        <div style="color: white; font-size: 22px; font-weight: 700;">35.2K j</div>
+        <div style="color: #22c55e; font-size: 11px;">&#8593; 8%</div>
+      </div>
+      <div style="background: #252525; border-radius: 8px; padding: 14px;">
+        <div style="color: #71717a; font-size: 10px; text-transform: uppercase;">AVD</div>
+        <div style="color: white; font-size: 22px; font-weight: 700;">4:32</div>
+        <div style="color: #ef4444; font-size: 11px;">&#8595; 0:15</div>
+      </div>
+      <div style="background: #252525; border-radius: 8px; padding: 14px;">
+        <div style="color: #71717a; font-size: 10px; text-transform: uppercase;">Revenue</div>
+        <div style="color: white; font-size: 22px; font-weight: 700;">$1,820</div>
+        <div style="color: #22c55e; font-size: 11px;">&#8593; 5%</div>
+      </div>
+    </div>
+
+    <!-- Time-series charts -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+      <div style="background: #252525; border-radius: 8px; padding: 14px; min-height: 180px;">
+        <div style="color: #a1a1aa; font-size: 11px; margin-bottom: 10px;">Views per Hari</div>
+        <div style="display: flex; align-items: flex-end; gap: 6px; height: 120px; padding: 0 8px;">
+          <div style="flex: 1; background: #6366f1; height: 40%; border-radius: 3px 3px 0 0;"></div>
+          <div style="flex: 1; background: #6366f1; height: 55%; border-radius: 3px 3px 0 0;"></div>
+          <div style="flex: 1; background: #6366f1; height: 30%; border-radius: 3px 3px 0 0;"></div>
+          <div style="flex: 1; background: #6366f1; height: 70%; border-radius: 3px 3px 0 0;"></div>
+          <div style="flex: 1; background: #6366f1; height: 50%; border-radius: 3px 3px 0 0;"></div>
+          <div style="flex: 1; background: #6366f1; height: 85%; border-radius: 3px 3px 0 0;"></div>
+          <div style="flex: 1; background: #6366f1; height: 60%; border-radius: 3px 3px 0 0;"></div>
+        </div>
+      </div>
+      <div style="background: #252525; border-radius: 8px; padding: 14px; min-height: 180px;">
+        <div style="color: #a1a1aa; font-size: 11px; margin-bottom: 10px;">Watch Time per Hari (jam)</div>
+        <div style="display: flex; align-items: flex-end; gap: 6px; height: 120px; padding: 0 8px;">
+          <div style="flex: 1; background: #8b5cf6; height: 35%; border-radius: 3px 3px 0 0;"></div>
+          <div style="flex: 1; background: #8b5cf6; height: 60%; border-radius: 3px 3px 0 0;"></div>
+          <div style="flex: 1; background: #8b5cf6; height: 25%; border-radius: 3px 3px 0 0;"></div>
+          <div style="flex: 1; background: #8b5cf6; height: 75%; border-radius: 3px 3px 0 0;"></div>
+          <div style="flex: 1; background: #8b5cf6; height: 45%; border-radius: 3px 3px 0 0;"></div>
+          <div style="flex: 1; background: #8b5cf6; height: 90%; border-radius: 3px 3px 0 0;"></div>
+          <div style="flex: 1; background: #8b5cf6; height: 65%; border-radius: 3px 3px 0 0;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
