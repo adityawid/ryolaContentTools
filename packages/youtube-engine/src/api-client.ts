@@ -42,11 +42,10 @@ export function createApiClient(deps: ApiClientDeps) {
         return request(method, url, params, body, retryCount + 1);
       }
 
-      throw {
-        code: errorBody?.error?.code || 'UNKNOWN',
-        message,
-        status: response.status,
-      } as YouTubeError;
+      const err = new Error(message) as Error & { code: string; status: number };
+      err.code = errorBody?.error?.code || 'UNKNOWN';
+      err.status = response.status;
+      throw err;
     }
 
     return response.json();

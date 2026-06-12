@@ -8,7 +8,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
   youtubeAuthStart: () => ipcRenderer.invoke('youtube:auth-start'),
   youtubeAuthStatus: () => ipcRenderer.invoke('youtube:auth-status'),
   youtubeAuthLogout: () => ipcRenderer.invoke('youtube:auth-logout'),
-  youtubeFetchChannels: () => ipcRenderer.invoke('youtube:fetch-channels'),
+  youtubeAuthLogoutChannel: (channelId: string) => ipcRenderer.invoke('youtube:auth-logout-channel', channelId),
+  youtubeGetChannels: () => ipcRenderer.invoke('youtube:get-channels'),
   youtubeFetchOverview: (channelIds: string[], dateRange: { startDate: string; endDate: string }) =>
     ipcRenderer.invoke('youtube:fetch-overview', channelIds, dateRange),
   youtubeFetchChannelDetail: (channelId: string, dateRange: { startDate: string; endDate: string }) =>

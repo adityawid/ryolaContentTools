@@ -13,7 +13,7 @@ Built with Electron + React + TypeScript + Vite + TailwindCSS.
 - Album cover and metadata overlay
 - Export to MP4 video (720p / 1080p)
 - Save/load project files (`.spectrum`)
-- **Multi-Channel YouTube Dashboard** — login once with Google, monitor views, watch time, subscribers, and earnings across all your channels in one place
+- **Multi-Channel YouTube Dashboard** — login with Google to connect channels, add multiple channels from one account, monitor views, watch time, subscribers, and earnings across all channels in one place. Per-channel disconnect with persistent token storage
 
 ## Requirements
 

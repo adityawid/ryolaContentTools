@@ -22,7 +22,7 @@ export function createAnalyticsApiClient(client: ApiClient) {
       ids: `channel==${channelId}`,
       startDate: dateRange.startDate,
       endDate: dateRange.endDate,
-      metrics: 'views,estimatedMinutesWatched,subscribersGained,subscribersLost,estimatedRevenue,impressions,impressionClickThroughRate,averageViewDuration',
+      metrics: 'views,estimatedMinutesWatched,subscribersGained,subscribersLost,estimatedRevenue,averageViewDuration',
     })) as AnalyticsResponse;
     const rows = data.rows;
     const colMap = buildColumnMap(data.columnHeaders || []);
@@ -37,14 +37,14 @@ export function createAnalyticsApiClient(client: ApiClient) {
     return {
       channelId, totalViews: zero('views'), totalWatchTimeMinutes: zero('estimatedMinutesWatched'),
       totalSubscribersGained, totalSubscribersLost, netSubscribers: totalSubscribersGained - totalSubscribersLost,
-      estimatedRevenue: zero('estimatedRevenue'), totalImpressions: zero('impressions'),
-      averageCTR: zero('impressionClickThroughRate'), averageViewDuration: zero('averageViewDuration'),
+      estimatedRevenue: zero('estimatedRevenue'), totalImpressions: 0,
+      averageCTR: 0, averageViewDuration: zero('averageViewDuration'),
       dailyMetrics: (rows || []).map((row) => ({
         date: dateRange.startDate, views: row[colMap['views'] ?? -1] ?? 0,
         watchTimeMinutes: row[colMap['estimatedMinutesWatched'] ?? -1] ?? 0,
         subscribersGained: row[colMap['subscribersGained'] ?? -1] ?? 0, subscribersLost: row[colMap['subscribersLost'] ?? -1] ?? 0,
-        estimatedRevenue: row[colMap['estimatedRevenue'] ?? -1] ?? 0, impressions: row[colMap['impressions'] ?? -1] ?? 0,
-        ctr: row[colMap['impressionClickThroughRate'] ?? -1] ?? 0, averageViewDuration: row[colMap['averageViewDuration'] ?? -1] ?? 0,
+        estimatedRevenue: row[colMap['estimatedRevenue'] ?? -1] ?? 0, impressions: 0,
+        ctr: 0, averageViewDuration: row[colMap['averageViewDuration'] ?? -1] ?? 0,
       })),
     };
   }
@@ -53,7 +53,7 @@ export function createAnalyticsApiClient(client: ApiClient) {
     const data = (await client.get(`${ANALYTICS_API_BASE}/reports`, {
       ids: `channel==${channelId}`,
       startDate: dateRange.startDate, endDate: dateRange.endDate,
-      metrics: 'views,estimatedMinutesWatched,subscribersGained,subscribersLost,estimatedRevenue,impressions,impressionClickThroughRate,averageViewDuration',
+      metrics: 'views,estimatedMinutesWatched,subscribersGained,subscribersLost,estimatedRevenue,averageViewDuration',
       dimensions: 'day', sort: 'day',
     })) as AnalyticsResponse;
     const colMap = buildColumnMap(data.columnHeaders || []);
@@ -61,8 +61,8 @@ export function createAnalyticsApiClient(client: ApiClient) {
       date: row[colMap['day']] ? String(row[colMap['day']]) : '',
       views: row[colMap['views']] ?? 0, watchTimeMinutes: row[colMap['estimatedMinutesWatched']] ?? 0,
       subscribersGained: row[colMap['subscribersGained']] ?? 0, subscribersLost: row[colMap['subscribersLost']] ?? 0,
-      estimatedRevenue: row[colMap['estimatedRevenue']] ?? 0, impressions: row[colMap['impressions']] ?? 0,
-      ctr: row[colMap['impressionClickThroughRate']] ?? 0, averageViewDuration: row[colMap['averageViewDuration']] ?? 0,
+      estimatedRevenue: row[colMap['estimatedRevenue']] ?? 0, impressions: 0,
+      ctr: 0, averageViewDuration: row[colMap['averageViewDuration']] ?? 0,
     }));
   }
 

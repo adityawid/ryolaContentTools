@@ -53,6 +53,8 @@ interface Store {
   setDashboardError: (error: string | null) => void;
   selectChannel: (channelId: string | null) => void;
   setTimeRange: (timeRange: TimeRange) => void;
+  addChannels: (channels: ChannelInfo[]) => void;
+  removeChannel: (channelId: string) => void;
 
   setAudio: (partial: Partial<AudioState>) => void;
   setAudioFile: (file: File | null, buffer: AudioBuffer | null) => void;
@@ -271,4 +273,34 @@ export const useStore = create<Store>((set, get) => ({
     set((state) => ({
       dashboard: { ...state.dashboard, timeRange },
     })),
+
+  addChannels: (newChannels) =>
+    set((state) => {
+      const existingIds = new Set(state.dashboard.channels.map((c) => c.id));
+      const merged = [
+        ...state.dashboard.channels,
+        ...newChannels.filter((c) => !existingIds.has(c.id)),
+      ];
+      return { dashboard: { ...state.dashboard, channels: merged } };
+    }),
+
+  removeChannel: (channelId) =>
+    set((state) => {
+      const channels = state.dashboard.channels.filter((c) => c.id !== channelId);
+      const newChannelMetrics = { ...state.dashboard.channelMetrics };
+      delete newChannelMetrics[channelId];
+      const selectedChannelId =
+        state.dashboard.selectedChannelId === channelId ? null : state.dashboard.selectedChannelId;
+      return {
+        dashboard: {
+          ...state.dashboard,
+          channels,
+          channelMetrics: newChannelMetrics,
+          selectedChannelId,
+          authStatus: channels.length === 0 ? 'disconnected' as const : state.dashboard.authStatus,
+          userEmail: channels.length === 0 ? null : state.dashboard.userEmail,
+          userName: channels.length === 0 ? null : state.dashboard.userName,
+        },
+      };
+    }),
 }));

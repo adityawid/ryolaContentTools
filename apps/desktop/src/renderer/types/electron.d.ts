@@ -12,7 +12,8 @@ declare global {
       youtubeAuthStart: () => Promise<{ userEmail: string; userName: string; channels: ChannelInfo[] }>;
       youtubeAuthStatus: () => Promise<boolean>;
       youtubeAuthLogout: () => Promise<boolean>;
-      youtubeFetchChannels: () => Promise<ChannelInfo[]>;
+      youtubeAuthLogoutChannel: (channelId: string) => Promise<boolean>;
+      youtubeGetChannels: () => Promise<ChannelInfo[]>;
       youtubeFetchOverview: (channelIds: string[], dateRange: { startDate: string; endDate: string }) => Promise<ChannelMetrics[]>;
       youtubeFetchChannelDetail: (channelId: string, dateRange: { startDate: string; endDate: string }) => Promise<DailyMetric[]>;
     };

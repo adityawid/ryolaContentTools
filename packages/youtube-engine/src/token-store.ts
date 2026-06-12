@@ -1,6 +1,6 @@
 import type { TokenData } from './types';
 
-const TOKEN_KEY = 'youtube-token';
+const TOKEN_KEY = 'youtube-tokens';
 const EXPIRY_BUFFER_MS = 5 * 60 * 1000;
 
 export function isTokenExpired(expiryDate: number): boolean {
@@ -12,31 +12,57 @@ export function tokenNeedsRefresh(token: TokenData | null): boolean {
   return isTokenExpired(token.expiryDate);
 }
 
-export function serializeToken(token: TokenData): string {
-  return JSON.stringify(token);
-}
-
-export function deserializeToken(raw: string): TokenData {
-  return JSON.parse(raw) as TokenData;
-}
-
-export function loadToken(getStoreValue: (key: string) => string | undefined): TokenData | null {
-  const raw = getStoreValue(TOKEN_KEY);
-  if (!raw) return null;
+function deserializeTokenMap(raw: string): Record<string, TokenData> {
   try {
-    return deserializeToken(raw);
-  } catch {
-    return null;
-  }
+    const parsed = JSON.parse(raw);
+    if (typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed)) {
+      return parsed as Record<string, TokenData>;
+    }
+  } catch { /* fall through */ }
+  return {};
 }
 
-export function saveToken(
+function serializeTokenMap(map: Record<string, TokenData>): string {
+  return JSON.stringify(map);
+}
+
+export function loadAllTokens(
+  getStoreValue: (key: string) => string | undefined,
+): Record<string, TokenData> {
+  const raw = getStoreValue(TOKEN_KEY);
+  if (!raw) return {};
+  return deserializeTokenMap(raw);
+}
+
+export function saveTokenForChannel(
   setStoreValue: (key: string, value: string) => void,
+  getStoreValue: (key: string) => string | undefined,
+  channelId: string,
   token: TokenData,
 ): void {
-  setStoreValue(TOKEN_KEY, serializeToken(token));
+  const map = loadAllTokens(getStoreValue);
+  map[channelId] = token;
+  setStoreValue(TOKEN_KEY, serializeTokenMap(map));
 }
 
-export function clearToken(deleteStoreValue: (key: string) => void): void {
+export function clearAllTokens(
+  deleteStoreValue: (key: string) => void,
+): void {
   deleteStoreValue(TOKEN_KEY);
+}
+
+export function removeTokenForChannel(
+  setStoreValue: (key: string, value: string) => void,
+  getStoreValue: (key: string) => string | undefined,
+  channelId: string,
+): void {
+  const map = loadAllTokens(getStoreValue);
+  delete map[channelId];
+  setStoreValue(TOKEN_KEY, serializeTokenMap(map));
+}
+
+export function getChannelIds(
+  getStoreValue: (key: string) => string | undefined,
+): string[] {
+  return Object.keys(loadAllTokens(getStoreValue));
 }

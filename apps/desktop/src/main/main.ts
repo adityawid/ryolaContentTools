@@ -4,7 +4,7 @@ import fs from 'fs/promises';
 import { fileURLToPath } from 'url';
 import Store from 'electron-store';
 import { config } from 'dotenv';
-import { buildOAuthUrl, exchangeCodeForTokens, parseAuthCodeFromUrl, createApiClient, createDataApiClient, createAnalyticsApiClient, loadToken, saveToken, clearToken, tokenNeedsRefresh, refreshAccessToken } from '@spectrum/youtube-engine';
+import { buildOAuthUrl, exchangeCodeForTokens, parseAuthCodeFromUrl, createApiClient, createDataApiClient, createAnalyticsApiClient, loadAllTokens, saveTokenForChannel, clearAllTokens, removeTokenForChannel, tokenNeedsRefresh, getChannelIds } from '@spectrum/youtube-engine';
 
 app.disableHardwareAcceleration();
 app.commandLine.appendSwitch('no-sandbox');
@@ -28,18 +28,19 @@ const OAUTH_CONFIG = {
   redirectUri: 'http://localhost:31234/callback',
 };
 
-function getAccessTokenOrThrow(): string {
-  const token = loadToken((key) => secureStore.get(key) as string | undefined);
+function getAccessTokenForChannelOrThrow(channelId: string): string {
+  const tokens = loadAllTokens((key) => secureStore.get(key) as string | undefined);
+  const token = tokens[channelId];
   if (!token || tokenNeedsRefresh(token)) {
-    throw { code: 'AUTH_REQUIRED', message: 'Authentication required', status: 401 };
+    throw { code: 'AUTH_REQUIRED', message: `Authentication required for channel ${channelId}`, status: 401 };
   }
   return token.accessToken;
 }
 
-function createYoutubeClients() {
+function createYoutubeClientsForChannel(channelId: string) {
   const apiClient = createApiClient({
     fetch: (...args: Parameters<typeof fetch>) => fetch(...args),
-    getAccessToken: getAccessTokenOrThrow,
+    getAccessToken: () => getAccessTokenForChannelOrThrow(channelId),
   });
   return {
     dataApi: createDataApiClient(apiClient),
@@ -116,10 +117,13 @@ ipcMain.handle('youtube:auth-start', async () => {
   authWindow.loadURL(authUrl);
 
   return new Promise<{ userEmail: string; userName: string; channels: unknown[] }>((resolve, reject) => {
+    let codeCaptured = false;
+
     authWindow.webContents.on('will-redirect', async (_event, url) => {
       const code = parseAuthCodeFromUrl(url);
       if (!code) return;
 
+      codeCaptured = true;
       authWindow.close();
 
       try {
@@ -129,13 +133,22 @@ ipcMain.handle('youtube:auth-start', async () => {
           refreshToken: tokens.refreshToken,
           expiryDate: Date.now() + tokens.expiresIn * 1000,
         };
-        saveToken(
-          (key, value) => secureStore.set(key, value),
-          tokenData,
-        );
 
-        const { dataApi } = createYoutubeClients();
-        const channels = await dataApi.fetchMyChannels();
+        const tempClient = createApiClient({
+          fetch: (...args: Parameters<typeof fetch>) => fetch(...args),
+          getAccessToken: () => tokenData.accessToken,
+        });
+        const tempDataApi = createDataApiClient(tempClient);
+        const channels = await tempDataApi.fetchMyChannels();
+
+        for (const ch of channels) {
+          saveTokenForChannel(
+            (key, value) => secureStore.set(key, value),
+            (key) => secureStore.get(key) as string | undefined,
+            ch.id,
+            tokenData,
+          );
+        }
 
         resolve({
           userEmail: 'connected@google.com',
@@ -148,39 +161,62 @@ ipcMain.handle('youtube:auth-start', async () => {
     });
 
     authWindow.on('closed', () => {
-      reject(new Error('Login dibatalkan'));
+      if (!codeCaptured) {
+        reject(new Error('Login dibatalkan'));
+      }
     });
   });
 });
 
 ipcMain.handle('youtube:auth-status', async () => {
-  try {
-    getAccessTokenOrThrow();
-    return true;
-  } catch {
-    return false;
-  }
+  const channelIds = getChannelIds((key) => secureStore.get(key) as string | undefined);
+  return channelIds.length > 0;
 });
 
 ipcMain.handle('youtube:auth-logout', async () => {
-  clearToken((key) => secureStore.delete(key));
+  clearAllTokens((key) => secureStore.delete(key));
   return true;
 });
 
-ipcMain.handle('youtube:fetch-channels', async () => {
-  const { dataApi } = createYoutubeClients();
-  return dataApi.fetchMyChannels();
+ipcMain.handle('youtube:auth-logout-channel', async (_event, channelId: string) => {
+  removeTokenForChannel(
+    (key, value) => secureStore.set(key, value),
+    (key) => secureStore.get(key) as string | undefined,
+    channelId,
+  );
+  return true;
+});
+
+ipcMain.handle('youtube:get-channels', async () => {
+  const channelIds = getChannelIds((key) => secureStore.get(key) as string | undefined);
+  if (channelIds.length === 0) return [];
+  const tokens = loadAllTokens((key) => secureStore.get(key) as string | undefined);
+  const allChannels: unknown[] = [];
+  for (const chId of channelIds) {
+    const token = tokens[chId];
+    if (!token || tokenNeedsRefresh(token)) continue;
+    try {
+      const { dataApi } = createYoutubeClientsForChannel(chId);
+      const channels = await dataApi.fetchMyChannels();
+      allChannels.push(...channels);
+    } catch {
+      // skip expired tokens
+    }
+  }
+  return allChannels;
 });
 
 ipcMain.handle('youtube:fetch-overview', async (_event, channelIds: string[], dateRange: { startDate: string; endDate: string }) => {
-  const { analyticsApi } = createYoutubeClients();
   const results = await Promise.all(
-    channelIds.map((id) => analyticsApi.fetchChannelMetrics(id, dateRange)),
+    channelIds.map(async (id) => {
+      const { analyticsApi } = createYoutubeClientsForChannel(id);
+      return analyticsApi.fetchChannelMetrics(id, dateRange);
+    }),
   );
   return results;
 });
 
 ipcMain.handle('youtube:fetch-channel-detail', async (_event, channelId: string, dateRange: { startDate: string; endDate: string }) => {
-  const { analyticsApi } = createYoutubeClients();
+  const { analyticsApi } = createYoutubeClientsForChannel(channelId);
   return analyticsApi.fetchDailyMetrics(channelId, dateRange);
 });

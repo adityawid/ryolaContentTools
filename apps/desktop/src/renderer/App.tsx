@@ -10,15 +10,16 @@ import { PreviewCanvas } from './components/PreviewCanvas';
 function App() {
   const activeTab = useStore((s) => s.activeTab);
   const setDashboard = useStore((s) => s.setDashboard);
+  const addChannels = useStore((s) => s.addChannels);
 
   useEffect(() => {
     async function checkAuth() {
+      if (!window.electronAPI) return;
       try {
-        const isAuthed = await window.electronAPI!.youtubeAuthStatus();
-        if (isAuthed) {
+        const savedChannels = await window.electronAPI.youtubeGetChannels();
+        if (savedChannels.length > 0) {
+          addChannels(savedChannels);
           setDashboard({ authStatus: 'connected' });
-          const channels = await window.electronAPI!.youtubeFetchChannels();
-          setDashboard({ channels });
         }
       } catch {
         // not authenticated, remain disconnected
