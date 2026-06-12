@@ -13,13 +13,27 @@ Built with Electron + React + TypeScript + Vite + TailwindCSS.
 - Album cover and metadata overlay
 - Export to MP4 video (720p / 1080p)
 - Save/load project files (`.spectrum`)
+- **Multi-Channel YouTube Dashboard** — login once with Google, monitor views, watch time, subscribers, and earnings across all your channels in one place
 
 ## Requirements
 
 - Node.js >= 20
 - pnpm (auto-installed if missing)
+- Google Cloud Project with YouTube Data API v3 & YouTube Analytics API enabled (for Dashboard feature)
 
 ## Quick Start
+
+### Setup Google OAuth (Dashboard)
+
+1. Create a project at [Google Cloud Console](https://console.cloud.google.com)
+2. Enable **YouTube Data API v3** and **YouTube Analytics API**
+3. Create OAuth 2.0 credentials (Desktop application type)
+4. Copy `.env.example` to `.env` and fill in your credentials:
+
+```
+GOOGLE_CLIENT_ID=your-client-id.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=your-client-secret
+```
 
 ### Run Development Server
 
@@ -137,7 +151,8 @@ rylyoutubetools/
 │   ├── visualizer-engine/ # Canvas2D renderers
 │   ├── composition-engine/# Layer compositor
 │   ├── template-engine/   # Visual templates
-│   └── export-engine/     # Video export pipeline
+│   ├── export-engine/     # Video export pipeline
+│   └── youtube-engine/    # YouTube OAuth, Data API, Analytics API
 ├── run.sh                 # Dev startup script
 ├── build.sh               # Production build script
 └── package.json           # Root workspace config
@@ -167,7 +182,10 @@ rylyoutubetools/
 - **TailwindCSS** 3 — Styling
 - **Zustand** 4 — State management
 - **Zod** 3 — Schema validation
-- **electron-builder** 24 — Packaging
+- **Recharts** 2 — Charts (dashboard)
+- **date-fns** 3 — Date utilities
+- **electron-store** 10 — Secure local storage
+- **dotenv** 16 — Environment config
 
 ## License
 
