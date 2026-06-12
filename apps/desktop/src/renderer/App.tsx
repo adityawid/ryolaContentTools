@@ -1,11 +1,31 @@
+import { useEffect } from 'react';
 import { useStore } from './store/useStore';
 import { TabBar } from './components/TabBar';
 import { SpectrumSidebar } from './components/SpectrumSidebar';
 import { MixAudioSidebar } from './components/MixAudioSidebar';
+import { DashboardSidebar } from './components/DashboardSidebar';
+import { DashboardView } from './components/DashboardView';
 import { PreviewCanvas } from './components/PreviewCanvas';
 
 function App() {
   const activeTab = useStore((s) => s.activeTab);
+  const setDashboard = useStore((s) => s.setDashboard);
+
+  useEffect(() => {
+    async function checkAuth() {
+      try {
+        const isAuthed = await window.electronAPI!.youtubeAuthStatus();
+        if (isAuthed) {
+          setDashboard({ authStatus: 'connected' });
+          const channels = await window.electronAPI!.youtubeFetchChannels();
+          setDashboard({ channels });
+        }
+      } catch {
+        // not authenticated, remain disconnected
+      }
+    }
+    checkAuth();
+  }, []);
 
   return (
     <div className="flex h-screen flex-col">
@@ -19,9 +39,24 @@ function App() {
       </header>
       <TabBar />
       <main className="flex flex-1 overflow-hidden">
-        {activeTab === 'spectrum' && <SpectrumSidebar />}
-        {activeTab === 'mix-audio' && <MixAudioSidebar />}
-        <PreviewCanvas />
+        {activeTab === 'spectrum' && (
+          <>
+            <SpectrumSidebar />
+            <PreviewCanvas />
+          </>
+        )}
+        {activeTab === 'mix-audio' && (
+          <>
+            <MixAudioSidebar />
+            <PreviewCanvas />
+          </>
+        )}
+        {activeTab === 'dashboard' && (
+          <>
+            <DashboardSidebar />
+            <DashboardView />
+          </>
+        )}
       </main>
     </div>
   );

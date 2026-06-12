@@ -4,6 +4,7 @@ import type { TabId } from '../store/useStore';
 const TABS: { id: TabId; label: string }[] = [
   { id: 'spectrum', label: 'Spectrum' },
   { id: 'mix-audio', label: 'Mix Audio' },
+  { id: 'dashboard', label: 'Dashboard' },
 ];
 
 export function TabBar() {
