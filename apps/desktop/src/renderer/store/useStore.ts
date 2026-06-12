@@ -11,6 +11,7 @@ import type {
   ThemeColors,
   Project,
 } from '@spectrum/shared';
+import type { ChannelInfo, MetricSummary, ChannelMetrics, TimeRange, AuthStatus } from '@spectrum/youtube-engine';
 import {
   EQUALIZER_BANDS,
   THEMES,
@@ -19,7 +20,7 @@ import {
 } from '@spectrum/shared';
 import type { ExportSettings } from '@spectrum/shared';
 
-export type TabId = 'spectrum' | 'mix-audio';
+export type TabId = 'spectrum' | 'mix-audio' | 'dashboard';
 
 interface Store {
   audio: AudioState;
@@ -33,6 +34,25 @@ interface Store {
   audioFile: File | null;
   audioBuffer: AudioBuffer | null;
   activeTab: TabId;
+
+  dashboard: {
+    authStatus: AuthStatus;
+    userEmail: string | null;
+    userName: string | null;
+    channels: ChannelInfo[];
+    selectedChannelId: string | null;
+    timeRange: TimeRange;
+    overview: MetricSummary | null;
+    channelMetrics: Record<string, ChannelMetrics>;
+    viewMode: 'overview' | 'detail';
+    loading: boolean;
+    error: string | null;
+  };
+  setDashboard: (partial: Partial<Store['dashboard']>) => void;
+  setDashboardLoading: (loading: boolean) => void;
+  setDashboardError: (error: string | null) => void;
+  selectChannel: (channelId: string | null) => void;
+  setTimeRange: (timeRange: TimeRange) => void;
 
   setAudio: (partial: Partial<AudioState>) => void;
   setAudioFile: (file: File | null, buffer: AudioBuffer | null) => void;
@@ -104,6 +124,19 @@ const defaultState = {
   audioFile: null as File | null,
   audioBuffer: null as AudioBuffer | null,
   activeTab: 'spectrum' as TabId,
+  dashboard: {
+    authStatus: 'disconnected' as AuthStatus,
+    userEmail: null,
+    userName: null,
+    channels: [] as ChannelInfo[],
+    selectedChannelId: null,
+    timeRange: { preset: '28d', startDate: null, endDate: null } as TimeRange,
+    overview: null,
+    channelMetrics: {} as Record<string, ChannelMetrics>,
+    viewMode: 'overview' as const,
+    loading: false,
+    error: null,
+  },
 };
 
 export const useStore = create<Store>((set, get) => ({
@@ -215,4 +248,27 @@ export const useStore = create<Store>((set, get) => ({
   },
 
   setActiveTab: (tab) => set({ activeTab: tab }),
+
+  setDashboard: (partial) =>
+    set((state) => ({ dashboard: { ...state.dashboard, ...partial } })),
+
+  setDashboardLoading: (loading) =>
+    set((state) => ({ dashboard: { ...state.dashboard, loading, error: loading ? null : state.dashboard.error } })),
+
+  setDashboardError: (error) =>
+    set((state) => ({ dashboard: { ...state.dashboard, error, loading: false } })),
+
+  selectChannel: (channelId) =>
+    set((state) => ({
+      dashboard: {
+        ...state.dashboard,
+        selectedChannelId: channelId,
+        viewMode: channelId ? 'detail' : 'overview',
+      },
+    })),
+
+  setTimeRange: (timeRange) =>
+    set((state) => ({
+      dashboard: { ...state.dashboard, timeRange },
+    })),
 }));
