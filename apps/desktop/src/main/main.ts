@@ -3,6 +3,7 @@ import path from 'path';
 import fs from 'fs/promises';
 import { fileURLToPath } from 'url';
 import Store from 'electron-store';
+import { config } from 'dotenv';
 import { buildOAuthUrl, exchangeCodeForTokens, parseAuthCodeFromUrl, createApiClient, createDataApiClient, createAnalyticsApiClient, loadToken, saveToken, clearToken, tokenNeedsRefresh, refreshAccessToken } from '@spectrum/youtube-engine';
 
 app.disableHardwareAcceleration();
@@ -11,6 +12,11 @@ app.commandLine.appendSwitch('no-sandbox');
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+const envPath = process.env.VITE_DEV_SERVER_URL
+  ? path.resolve(__dirname, '../../../.env')
+  : path.resolve(__dirname, '../.env');
+config({ path: envPath });
 
 let mainWindow: BrowserWindow | null = null;
 
