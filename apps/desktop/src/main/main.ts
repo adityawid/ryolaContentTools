@@ -56,7 +56,7 @@ function createWindow() {
     minHeight: 800,
     title: 'Spectrum Studio',
     webPreferences: {
-      preload: path.join(__dirname, '../preload/index.js'),
+      preload: path.join(__dirname, 'index.js'),
       contextIsolation: true,
       nodeIntegration: false,
     },
