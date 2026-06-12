@@ -5,4 +5,12 @@ contextBridge.exposeInMainWorld('electronAPI', {
   saveFileDialog: (options: any) => ipcRenderer.invoke('dialog:saveFile', options),
   readFile: (path: string) => ipcRenderer.invoke('fs:readFile', path),
   writeFile: (path: string, data: any) => ipcRenderer.invoke('fs:writeFile', path, data),
+  youtubeAuthStart: () => ipcRenderer.invoke('youtube:auth-start'),
+  youtubeAuthStatus: () => ipcRenderer.invoke('youtube:auth-status'),
+  youtubeAuthLogout: () => ipcRenderer.invoke('youtube:auth-logout'),
+  youtubeFetchChannels: () => ipcRenderer.invoke('youtube:fetch-channels'),
+  youtubeFetchOverview: (channelIds: string[], dateRange: { startDate: string; endDate: string }) =>
+    ipcRenderer.invoke('youtube:fetch-overview', channelIds, dateRange),
+  youtubeFetchChannelDetail: (channelId: string, dateRange: { startDate: string; endDate: string }) =>
+    ipcRenderer.invoke('youtube:fetch-channel-detail', channelId, dateRange),
 });
